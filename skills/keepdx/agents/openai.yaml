@@ -1,0 +1,7 @@
+interface:
+  display_name: "keepdx"
+  short_description: "Build and operate keepdx apps with the CLI, SDK, and Vite deploy plugin"
+  default_prompt: "Use $keepdx to create datasets, evolve schemas, query records, and deploy a Vite app to keepdx."
+
+policy:
+  allow_implicit_invocation: true
