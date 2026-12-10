@@ -94,8 +94,9 @@ endpoint:
 const { items } = await keepdx.apps.listAll({ pageSize: 100, q: "shop" });
 // items[i].organizationId / orgSlug / orgName / siteUrl are included
 
-// Delete an app and all of its data. Requires org owner/admin. Refused with 409 if
-// still used by a sandbox. Platform-managed repos are deleted too; external repos are kept.
+// Delete an app and all of its data. Requires org owner/admin. The app is also removed
+// from any sandbox that references it; sandboxes left empty are cleaned up.
+// Platform-managed repos are deleted too; external repos are kept.
 const { repoDeleted, repoDeleteError } = await keepdx.apps.delete(appId);
 ```
 
