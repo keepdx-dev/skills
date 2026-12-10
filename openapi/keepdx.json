@@ -3393,6 +3393,18 @@
         ],
         "type": "object"
       },
+      "RotateLLMKeyOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "rotated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "rotated"
+        ],
+        "type": "object"
+      },
       "RuleResponse": {
         "additionalProperties": false,
         "properties": {
@@ -9119,7 +9131,7 @@
     },
     "/api/sandbox": {
       "get": {
-        "description": "沙箱是**用户私有**的（绑人不绑 app）：RLS 策略 sandboxOwnAll 按 userId 过滤，所以同组织的其他人看不到你的沙箱，这里也不需要传用户身份。未创建过返回 404（而不是空对象）—— 前端据此决定是否展示「开启开发环境」。★ 返回的 phase 是**缓存值**，可能滞后于集群真实状态；需要准确值调 sync。",
+        "description": "沙箱是**用户私有**的（绑人不绑 app）：RLS 策略 sandboxOwnAll 按 userId 过滤，所以同组织的其他人看不到你的沙箱，这里也不需要传用户身份。未创建过返回 404（而不是空对象）—— 前端据此决定是否展示「开启沙箱」。★ 返回的 phase 是**缓存值**，可能滞后于集群真实状态；需要准确值调 sync。",
         "operationId": "getMySandbox",
         "parameters": [
           {
@@ -9458,6 +9470,59 @@
           }
         },
         "summary": "给某个应用的 agent 续一份预热租约（并按需把它起来）",
+        "tags": [
+          "Sandbox"
+        ]
+      }
+    },
+    "/api/sandbox/{publicId}/llm-key/rotate": {
+      "post": {
+        "description": "删除 new-api 上该 (组织, 用户) 的旧 token，创建新 token，更新 Secret 后重建 Pod。旧 token 立即失效；正在运行的那一轮 agent 会被打断（env 不会热更新）。",
+        "operationId": "rotateSandboxLLMKey",
+        "parameters": [
+          {
+            "description": "沙箱公开 ID（16 位 [a-z0-9]）",
+            "in": "path",
+            "name": "publicId",
+            "required": true,
+            "schema": {
+              "description": "沙箱公开 ID（16 位 [a-z0-9]）",
+              "type": "string"
+            }
+          },
+          {
+            "description": "目标组织 UUID；api-key 会话必须提供",
+            "in": "header",
+            "name": "X-Tenant-Id",
+            "schema": {
+              "description": "目标组织 UUID；api-key 会话必须提供",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RotateLLMKeyOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "轮换沙箱的模型 AK",
         "tags": [
           "Sandbox"
         ]
@@ -10075,7 +10140,7 @@
     },
     "/api/sandboxes": {
       "get": {
-        "description": "跨组织。每用户每组织至多一个沙箱（sandboxOnePerUser 约束），所以不分页。每项自带 orgSlug/orgName，供应用中心的打平列表按 appId 标注“是否已在开发环境中”。",
+        "description": "跨组织。每用户每组织至多一个沙箱（sandboxOnePerUser 约束），所以不分页。每项自带 orgSlug/orgName，供应用中心的打平列表按 appId 标注“是否已在沙箱中”。",
         "operationId": "listMySandboxes",
         "responses": {
           "200": {
