@@ -267,6 +267,9 @@
           "repoManaged": {
             "type": "boolean"
           },
+          "repoOpenUrl": {
+            "type": "string"
+          },
           "repoProvisionError": {
             "type": "string"
           },
