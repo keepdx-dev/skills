@@ -27,6 +27,25 @@ if (session?.user?.id) {
 
 CORS: the keepdx API must allow the consumer origin (`CORS_ORIGINS` env on the server). Cookies require `Access-Control-Allow-Credentials: true` + a concrete origin, not `*` — handled server-side already.
 
+### Email verification-code sign-in (passwordless)
+
+The console's default sign-in is an email one-time code. An email that has never
+signed in automatically gets an account plus its default workspace on first
+verification, so there is no separate registration step. The SDK exposes the same
+two calls:
+
+```ts
+import { auth } from "@keepdx/sdk";
+
+const { resendAfter } = await auth.sendEmailCode("you@example.com");
+// Show a countdown for `resendAfter` seconds, then collect the code.
+await auth.signInWithEmailCode("you@example.com", code);
+// The session cookie is set; keep using the `auth` / `keepdx` singletons.
+```
+
+Password sign-in (`auth.signInWithEmail`) and passkeys remain available as
+secondary methods.
+
 ## Mode 2: API key
 
 For server-to-server, CLI, or any non-browser caller.
