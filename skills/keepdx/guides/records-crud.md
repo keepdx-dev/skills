@@ -167,6 +167,10 @@ const record = await keepdx.datasets.createRecord(datasetId, {
 The generic form constrains the payload:
 `createRecord<OrderData>(datasetId, { schemaVersionId, data })`.
 
+`schemaVersionId` must match the dataset's **current published version**. If a newer version
+was published after you read it, the call fails with `422 SCHEMA_VERSION_STALE` — refresh the
+dataset / schema version and retry.
+
 **Unknown keys are discarded, not rejected.** Keys that are not in the current schema are
 removed before writing and returned in `discardedFields`:
 
