@@ -1206,11 +1206,18 @@
           },
           "ok": {
             "type": "boolean"
+          },
+          "repoDeleteError": {
+            "type": "string"
+          },
+          "repoDeleted": {
+            "type": "boolean"
           }
         },
         "required": [
           "ok",
-          "id"
+          "id",
+          "repoDeleted"
         ],
         "type": "object"
       },
