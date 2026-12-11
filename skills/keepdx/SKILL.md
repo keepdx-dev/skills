@@ -1,6 +1,6 @@
 ---
 name: keepdx
-description: "Build and operate apps on keepdx with your own tools. Use the keepdx CLI for apps, datasets, schema versions, fields, records, SQL queries, and feedback; use @keepdx/sdk in TypeScript app code; use @keepdx/vite-plugin-deploy to publish Vite builds and manage versions. Triggers when the user mentions keepdx, keepdx.json, datasets, schema versions, records, SQL, app deployment, or imports @keepdx/sdk or @keepdx/vite-plugin-deploy."
+description: "Build and operate apps on keepdx with your own tools. Use the keepdx CLI for apps, datasets, schema versions, fields, records, SQL queries, notification channels, workflow rules, and feedback; use @keepdx/sdk in TypeScript app code; use @keepdx/vite-plugin-deploy to publish Vite builds and manage versions. Triggers when the user mentions keepdx, keepdx.json, datasets, schema versions, records, SQL, notifications, webhooks, workflow rules, app deployment, or imports @keepdx/sdk or @keepdx/vite-plugin-deploy."
 user-invocable: false
 allowed-tools: Bash(keepdx *)
 ---
@@ -51,6 +51,7 @@ If a command shown in this skill does not exist, run `keepdx upgrade` and retry.
 | Create a dataset, add fields, submit / publish a schema     | [guides/cli-schema.md](guides/cli-schema.md) |
 | Create, read, patch, delete, filter, aggregate, import      | [guides/cli-records.md](guides/cli-records.md) |
 | Run SQL, cross-dataset JOIN, tune a slow query              | [guides/cli-query.md](guides/cli-query.md) |
+| Manage notification channels and workflow rules             | [guides/cli-overview.md](guides/cli-overview.md#notification-channels-and-workflow-rules) |
 | Init a project, list apps, feedback, CLI flags and tips     | [guides/cli-overview.md](guides/cli-overview.md) |
 | Use the SDK in app code                                     | [guides/sdk.md](guides/sdk.md) |
 | Publish a Vite build, list / activate / roll back versions  | [guides/deploy.md](guides/deploy.md) |

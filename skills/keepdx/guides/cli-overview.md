@@ -55,6 +55,16 @@ keepdx
 │       ├── patch <dataset-id> <record-id> --data '{"field":"newValue"}'
 │       ├── delete <dataset-id> <record-id>
 │       └── import <dataset-id> --file <path>  # JSON array or NDJSON, split into 500-record batches
+├── channels (alias: channel, notification-channels)
+│   ├── list [--page N] [--page-size N]
+│   ├── create --name <name> --kind webhook|apns [--url <https>] [--headers '{}'] [--config '{}'] [--enabled=false]
+│   ├── patch <channel-id> [--name ...] [--url ...] [--headers '{}'] [--config '{}'] [--enabled=false]
+│   └── delete <channel-id>
+├── workflows (alias: workflow, workflow-rules, rules)
+│   ├── list <dataset-id> [--page N] [--page-size N]
+│   ├── create <dataset-id> --name ... --template ... --channel <id> [--channel <id2>] [--evaluation event|time] [--trigger insert|update|both] [--aggregation none|window|day|query] [--aggregation-count N] [--aggregation-window-seconds N] [--aggregation-timezone Asia/Shanghai] [--condition-json '{}'|@file] [--query-json '{}'|@file] [--schedule-json '{}'|@file] [--content-type text/plain] [--enabled=false]
+│   ├── patch <dataset-id> <rule-id> [same field flags]
+│   └── delete <dataset-id> <rule-id>
 ├── config
 │   ├── set <key> <value>
 │   ├── get <key>
@@ -138,6 +148,58 @@ Commands that need a tenant (organization) resolve it in this order:
 1. `--tenant-id` flag
 2. `keepdx.json` (`tenant` field)
 3. The CLI config (`keepdx config set tenant <orgId>`)
+
+## Notification channels and workflow rules
+
+Channels are app-scoped. The app is resolved from `--app`, `$KEEPDX_APP`, or `keepdx.json`.
+
+```bash
+# Webhook (for example, a WeCom group robot)
+keepdx channels create \
+  --name "family" \
+  --kind webhook \
+  --url "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=..."
+
+keepdx channels list
+keepdx channels patch <channel-id> --enabled=false
+keepdx channels delete <channel-id>
+```
+
+Only app admins / org owners can create, patch, or delete channels. Non-admin members can
+list, but receive a masked URL and no webhook headers.
+
+Workflow rules are dataset-scoped:
+
+```bash
+keepdx workflows list <dataset-id>
+
+# Event rule: fire on every new matching record
+keepdx workflows create <dataset-id> \
+  --name "new order" \
+  --trigger insert \
+  --template "New order: {{data.title}}" \
+  --channel <channel-id>
+
+# Day aggregate: sum(amount_ml) for today, once when it reaches 800
+keepdx workflows create <dataset-id> \
+  --name "milk total" \
+  --aggregation query \
+  --query-json '{"metric":"sum","field":"amount_ml","op":"gte","value":800,"window":{"kind":"day","field":"fed_at"},"filter":{"all":[{"path":"kind","op":"ne","value":"water"}]}}' \
+  --template "Today: {{query.value}}ml ({{query.rows}} feeds)" \
+  --channel <channel-id>
+
+# Scheduled reminder: 4 hours since the last feed
+keepdx workflows create <dataset-id> \
+  --name "time to feed" \
+  --evaluation time \
+  --schedule-json '{"mode":"since_last","field":"fed_at","intervalSeconds":14400,"repeatSeconds":0}' \
+  --template "Last feed {{schedule.lastAt}}, {{schedule.elapsed}} ago" \
+  --channel <channel-id>
+```
+
+Use `--query-json @query.json`, `--schedule-json @file`, or `--condition-json @file` for
+large payloads. Add `--json` for machine-readable output. Rules fire from record changes
+or the scheduler; there is no direct "send now" API.
 
 ## Feedback
 
