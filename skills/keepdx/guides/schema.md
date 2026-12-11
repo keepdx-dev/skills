@@ -326,16 +326,19 @@ await keepdx.datasets.putDatasetFieldPolicies(datasetId, {
 
 ## Workflow rules (notifications / webhooks)
 
-Each rule fires on record events (create / update / delete) and posts to one or more notification channels:
+A rule is either **record-triggered** (`evaluation: "event"`) or a **scheduled reminder**
+(`evaluation: "time"`). It posts to one or more notification channels.
 
 ```ts
 const rule = await keepdx.datasets.createWorkflowRule(datasetId, {
   name: "notify-on-new-order",
-  trigger: "record.created",
+  evaluation: "event",
+  trigger: "insert", // insert | update | both
   enabled: true,
   conditionJson: {
-    /* ... */
+    all: [{ path: "status", op: "eq", value: "done" }],
   },
+  aggregation: "none",
   templateBody: "New order: {{ data.title }}",
   templateContentType: "text/plain",
   channelIds: [channelId],
@@ -345,7 +348,97 @@ await keepdx.datasets.patchWorkflowRule(datasetId, rule.id, { enabled: false });
 await keepdx.datasets.deleteWorkflowRule(datasetId, rule.id);
 ```
 
-Notification channels themselves live under `keepdx.apps.{listNotificationChannels, createNotificationChannel, patchNotificationChannel, deleteNotificationChannel}`.
+Field codes are snake_case (`amount_ml`, `fed_at`), matching `datasetSchemaField.fieldCode`.
+
+### Event aggregation
+
+`conditionJson` only sees the current record. For cross-record totals use `aggregation: "query"`.
+Supported `aggregation` values:
+
+| value | behavior |
+| --- | --- |
+| `none` | fire once per matching record change (default) |
+| `window` | fire once per fixed window when `aggregationCount` matching events have arrived |
+| `day` | fire once per local day when `aggregationCount` matching events have arrived |
+| `query` | run an aggregate query over the dataset and fire once per bucket when the threshold is met |
+
+```ts
+// "Today's total milk intake reached 800ml"
+await keepdx.datasets.createWorkflowRule(datasetId, {
+  name: "day-milk-limit",
+  evaluation: "event",
+  trigger: "insert",
+  aggregation: "query",
+  aggregationTimezone: "Asia/Shanghai",
+  queryJson: {
+    metric: "sum", // count | sum | avg | min | max
+    field: "amount_ml",
+    op: "gte", // gt | gte | lt | lte | eq | ne
+    value: 800,
+    window: { kind: "day", field: "fed_at" }, // or { kind: "all" }
+    filter: { all: [{ path: "kind", op: "ne", value: "water" }] },
+  },
+  templateBody:
+    "Milk today: {{query.value}}ml ({{query.rows}} feeds), threshold {{query.threshold}}ml",
+  channelIds: [channelId],
+});
+```
+
+- `window.kind: "day"` uses the rule's `aggregationTimezone` (default `Asia/Shanghai`); `field` is `createdAt` or a `datetime`/`date` field code.
+- `sum/avg/min/max` require a `number`/`integer` field.
+- The rule creator must have full read access to every referenced field (masked fields are rejected with 422).
+- A query rule fires at most once per bucket (day / `all`); the next day starts a new bucket.
+
+### Scheduled reminder
+
+`evaluation: "time"` fires when the newest matching record is older than `intervalSeconds`.
+It is evaluated every minute by the single listener leader, so no record change is required.
+
+```ts
+await keepdx.datasets.createWorkflowRule(datasetId, {
+  name: "time-to-feed",
+  evaluation: "time",
+  aggregation: "none",
+  aggregationTimezone: "Asia/Shanghai",
+  scheduleJson: {
+    mode: "since_last",
+    field: "fed_at", // createdAt or a datetime field code
+    intervalSeconds: 4 * 3600,
+    repeatSeconds: 0, // 0 = once per feed; >0 = repeat while overdue
+    quietHours: { start: "23:00", end: "06:00" }, // optional
+    filter: {},
+  },
+  templateBody:
+    "Last feed {{schedule.lastAt}}, {{schedule.elapsed}} ago — time to feed.",
+  channelIds: [channelId],
+});
+```
+
+- No records → no reminder (avoids firing immediately after app creation).
+- A new matching record resets the timer automatically.
+- `intervalSeconds` must be >= 300; `repeatSeconds` is `0` or >= 1800.
+- `quietHours` supports crossing midnight.
+
+### Template placeholders
+
+```text
+{{event}} {{dataset.code}} {{dataset.name}} {{rule.name}} {{count}}
+{{query.value}} {{query.threshold}} {{query.rows}}
+{{window.start}} {{window.end}}
+{{schedule.elapsed}} {{schedule.lastAt}}
+{{record.id}} {{record.datasetId}} {{record.schemaVersionId}}
+{{data}} {{data.<fieldCode>}}
+```
+
+The webhook body is always wrapped as a WeCom `msgtype: text` envelope; `templateBody` is
+the `text.content` value. Do not put a full JSON envelope in `templateBody`.
+
+Notification channels live under
+`keepdx.apps.{listNotificationChannels, createNotificationChannel, patchNotificationChannel, deleteNotificationChannel}`.
+Channels are app-scoped (`appId`), not per-user. Create/patch/delete requires app admin or
+org owner/admin. Non-admin members receive `id/name/kind/enabled` plus a masked URL
+(`headers` and the full URL are not returned). Webhook URLs must be `https` and cannot point
+at private, loopback, link-local, or cloud-metadata addresses.
 
 ## Common mistakes
 

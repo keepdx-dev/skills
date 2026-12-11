@@ -620,6 +620,9 @@
             "type": "boolean"
           },
           "headers": {},
+          "headersConfigured": {
+            "type": "boolean"
+          },
           "id": {
             "type": "string"
           },
@@ -643,6 +646,7 @@
           "kind",
           "url",
           "headers",
+          "headersConfigured",
           "config",
           "enabled",
           "createdAt",
@@ -900,6 +904,20 @@
       "CreateRuleInputBody": {
         "additionalProperties": false,
         "properties": {
+          "aggregation": {
+            "type": "string"
+          },
+          "aggregationCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "aggregationTimezone": {
+            "type": "string"
+          },
+          "aggregationWindowSeconds": {
+            "format": "int32",
+            "type": "integer"
+          },
           "channelIds": {
             "items": {
               "type": "string"
@@ -913,9 +931,14 @@
           "enabled": {
             "type": "boolean"
           },
+          "evaluation": {
+            "type": "string"
+          },
           "name": {
             "type": "string"
           },
+          "queryJson": {},
+          "scheduleJson": {},
           "templateBody": {
             "type": "string"
           },
@@ -2644,6 +2667,20 @@
       "PatchRuleInputBody": {
         "additionalProperties": false,
         "properties": {
+          "aggregation": {
+            "type": "string"
+          },
+          "aggregationCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "aggregationTimezone": {
+            "type": "string"
+          },
+          "aggregationWindowSeconds": {
+            "format": "int32",
+            "type": "integer"
+          },
           "channelIds": {
             "items": {
               "type": "string"
@@ -2657,9 +2694,14 @@
           "enabled": {
             "type": "boolean"
           },
+          "evaluation": {
+            "type": "string"
+          },
           "name": {
             "type": "string"
           },
+          "queryJson": {},
+          "scheduleJson": {},
           "templateBody": {
             "type": "string"
           },
@@ -3415,6 +3457,20 @@
       "RuleResponse": {
         "additionalProperties": false,
         "properties": {
+          "aggregation": {
+            "type": "string"
+          },
+          "aggregationCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "aggregationTimezone": {
+            "type": "string"
+          },
+          "aggregationWindowSeconds": {
+            "format": "int32",
+            "type": "integer"
+          },
           "channelIds": {
             "items": {
               "type": "string"
@@ -3434,12 +3490,17 @@
           "enabled": {
             "type": "boolean"
           },
+          "evaluation": {
+            "type": "string"
+          },
           "id": {
             "type": "string"
           },
           "name": {
             "type": "string"
           },
+          "queryJson": {},
+          "scheduleJson": {},
           "templateBody": {
             "type": "string"
           },
@@ -3459,6 +3520,12 @@
           "name",
           "enabled",
           "trigger",
+          "evaluation",
+          "aggregation",
+          "aggregationCount",
+          "aggregationTimezone",
+          "queryJson",
+          "scheduleJson",
           "conditionJson",
           "templateBody",
           "templateContentType",
