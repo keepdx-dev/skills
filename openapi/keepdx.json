@@ -1523,6 +1523,54 @@
         ],
         "type": "object"
       },
+      "ErrorCodeEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "cause": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "docsUrl": {
+            "type": "string"
+          },
+          "fix": {
+            "type": "string"
+          },
+          "hasExplanation": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "hasExplanation"
+        ],
+        "type": "object"
+      },
+      "ErrorCodeListBody": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ErrorCodeEntry"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "total": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total"
+        ],
+        "type": "object"
+      },
       "ErrorDetail": {
         "additionalProperties": false,
         "properties": {
@@ -4422,6 +4470,50 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/admin/error-codes": {
+      "get": {
+        "operationId": "errorCodesAdminList",
+        "parameters": [
+          {
+            "description": "按错误码过滤（不区分大小写，子串匹配）；留空返回全部",
+            "explode": false,
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "description": "按错误码过滤（不区分大小写，子串匹配）；留空返回全部",
+              "maxLength": 128,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorCodeListBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "平台错误码注册表",
+        "tags": [
+          "ErrorCodes"
+        ]
+      }
+    },
     "/api/admin/observability/errors": {
       "get": {
         "operationId": "observabilityAdminErrors",
