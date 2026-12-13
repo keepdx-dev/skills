@@ -133,7 +133,7 @@ export default defineConfig({
 4. **Inspect before writing.** Run `datasets get`, `fields list`, or `--describe` before
    guessing field codes or schema version ids. Guessed payloads are silently lossy:
    unknown keys are discarded and returned in `discardedFields`.
-5. **Output is JSON by default.** Pass `--table` only when the user asked for a
-   human-readable table. `--json` is still accepted for compatibility.
+5. **Never pass `--table`.** JSON is the default and the only output an agent may parse.
+   `--table` exists for humans at a terminal; it is never appropriate for an agent workflow.
 6. **Read-only by default for demos.** Prefer a dataset with `--public-read` when showing
    data to an unauthenticated audience.

@@ -66,8 +66,8 @@ keepdx
 │   ├── patch <dataset-id> <rule-id> [same field flags]
 │   └── delete <dataset-id> <rule-id>
 ├── usage
-│   ├── triage [--window 24h|7d|30d] [--limit N] [--table]
-│   └── exceptions [--window ...] [--source api|browser] [--code ...] [--kind ...] [--id ...] [--trace ...] [--session ...] [--limit N] [--page N] [--table]
+│   ├── triage [--window 24h|7d|30d] [--limit N]
+│   └── exceptions [--window ...] [--source api|browser] [--code ...] [--kind ...] [--id ...] [--trace ...] [--session ...] [--limit N] [--page N]
 ├── config
 │   ├── set <key> <value>
 │   ├── get <key>
@@ -103,7 +103,7 @@ prompts for the key, and `--api-key` / `$KEEPDX_API_KEY` take the key directly.
 | ------------------------ | ------------------------------------------------------------------- |
 | `--app <code\|id>`, `-a` | Override the app (takes precedence over `$KEEPDX_APP` and `keepdx.json`) |
 | `--config <path>`        | Override the config file path                                       |
-| `--table`                | Render a human-readable table (JSON is the default)                 |
+| `--table`                | Human terminal only — **agents must never pass this**               |
 | `--json`                 | Output JSON explicitly (default; kept for compatibility)            |
 | `--no-border`            | Render a table without a box border (with `--table`)                |
 | `--version`, `-v`        | Print version, commit, build date (root command only)               |
@@ -202,7 +202,7 @@ keepdx workflows create <dataset-id> \
 ```
 
 Use `--query-json @query.json`, `--schedule-json @file`, or `--condition-json @file` for
-large payloads. Output is JSON by default (`--table` for humans). Rules fire from record changes
+large payloads. Output is JSON by default; agents must never pass `--table`. Rules fire from record changes
 or the scheduler; there is no direct "send now" API.
 
 ## Feedback
@@ -239,7 +239,8 @@ line instead. stdout is reserved for data.
 
 ## Tips for agent use
 
-- Output is JSON by default; add `--table` only for human-readable tables.
+- **Never pass `--table`.** JSON is the default and the only output an agent may parse;
+  `--table` is for humans at a terminal.
 - Check whether a field exists:
   `keepdx datasets fields list <ds> | jq '.[] | select(.fieldCode == "<code>")'`
 - Get the published schema version id:

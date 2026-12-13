@@ -54,7 +54,9 @@ keepdx usage exceptions --id <exception-id>
 keepdx usage exceptions
 ```
 
-Output is JSON by default; pass `--table` for a human-readable table.
+Output is JSON by default. **Never pass `--table` in an agent workflow** — it is only for
+humans reading a terminal. `--table` is not a fallback if JSON looks hard to parse; use
+`jq` / field selection instead.
 
 ## What the fields mean
 

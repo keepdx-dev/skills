@@ -7,7 +7,8 @@ All custom fields live in a JSONB `data` object. Record responses contain:
 - `revision` — the optimistic-concurrency token used by patch / delete
 - `discardedFields` — keys that were not in the current published schema
 
-JSON output (the default) keeps both objects; `--table` merges `enriched` into the row.
+JSON output (the default) keeps both objects; `--table` merges `enriched` into the row
+(human terminal only — agents must never pass it).
 
 ## Create and verify
 
