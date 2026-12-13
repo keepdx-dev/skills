@@ -13,6 +13,11 @@ Commands use the same resolution chain as every other CLI command:
 ```
 
 Inside a keepdx sandbox the CLI also picks up the sandbox project automatically.
+The sandbox token is already present in the environment, so `keepdx auth status`
+returns `auth: auto` and no login step is required.
+
+Requests are scoped to `$KEEPDX_APP`: the server rejects a sandbox token that
+tries to read another app, even in the same organization.
 
 ## Triage first (vague requests)
 

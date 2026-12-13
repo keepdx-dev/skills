@@ -28,6 +28,11 @@ keepdx auth status    # not signed in → STOP and ask the user to run `keepdx a
 keepdx app get        # resolves keepdx.json, --app, or $KEEPDX_APP
 ```
 
+Inside a KeepDX sandbox (`SANDBOX_ID`, `SANDBOX_TOKEN` and `KEEPDX_API_BASE`
+are set), the CLI is **already authenticated**: it uses the per-sandbox token,
+and every request is scoped to `$KEEPDX_APP`. Do not run `keepdx auth login` and
+do not ask for an API key there. `keepdx auth status` reports `auth: auto`.
+
 - **Never log in on the user's behalf.** `keepdx auth login` opens a browser or prints a
   device code; the user must complete it. Do not ask for an API key in chat.
 - If `keepdx app get` fails, the directory is not bound to an app. Ask the user which app
