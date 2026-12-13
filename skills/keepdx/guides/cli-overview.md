@@ -230,7 +230,7 @@ keepdx feedback update <feedback-id> --status resolved --resolution "Fixed in co
 ## Error handling
 
 On 4xx/5xx the CLI prints `HTTP <status>: <body>`. The body is usually JSON with a `code`
-and `message` (for example `draft_already_exists`, `empty_fields`, `field_code_conflict`).
+and `message` (for example `DRAFT_ALREADY_EXISTS`, `EMPTY_FIELDS`, `FIELD_CODE_EXISTS`).
 
 ## Tips for agent use
 

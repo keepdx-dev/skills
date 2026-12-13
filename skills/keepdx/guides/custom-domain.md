@@ -72,4 +72,4 @@ or a short polling loop right after `verifyCustomDomain` until status leaves
 | 422  | `CUSTOM_DOMAIN_NOT_SET`     | verify / cert-check called before binding                    |
 | 422  | `CUSTOM_DOMAIN_NOT_VERIFIED`| cert-check called before DNS verification                    |
 | 422  | `DNS_TXT_NOT_FOUND` / `DNS_TXT_MISMATCH` | Ownership TXT record missing or wrong value     |
-| 409  | `custom_domain_exists`      | Domain already bound to another app                          |
+| 409  | `CUSTOM_DOMAIN_EXISTS`      | Domain already bound to another app                          |

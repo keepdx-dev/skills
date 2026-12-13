@@ -95,9 +95,9 @@ Field edits on a `published` version are rejected — clone to a draft first.
 
 `fieldCode` and `dataType` are **storage semantics**. After a dataset has been published they are immutable:
 
-- `updateField(fieldId, { dataType: "..." })` → 422 `field_data_type_immutable`
-- `updateField(fieldId, { fieldCode: "..." })` → 422 `field_code_immutable`
-- Delete a published field and re-add the same `fieldCode` with a different type → 422 `field_data_type_reuse_forbidden`
+- `updateField(fieldId, { dataType: "..." })` → 422 `FIELD_DATA_TYPE_IMMUTABLE`
+- `updateField(fieldId, { fieldCode: "..." })` → 422 `FIELD_CODE_IMMUTABLE`
+- Delete a published field and re-add the same `fieldCode` with a different type → 422 `FIELD_DATA_TYPE_REUSE_FORBIDDEN`
 
 To change a type, use **field evolution**:
 
@@ -112,7 +112,7 @@ To change a type, use **field evolution**:
    // { updated, failed, remaining, errors: [{ recordId, message }] }
    ```
 5. Call `prepareFieldTransitionFinish` (deletes the old field and submits a draft), then `publish`.
-   It refuses with 409 `field_transition_backfill_incomplete` while `backfilledCount < requiredCount`.
+   It refuses with 409 `FIELD_TRANSITION_BACKFILL_INCOMPLETE` while `backfilledCount < requiredCount`.
    `requiredCount` counts records where the **old** field has a non-empty value; records with no old value
    are not required to be backfilled. `field-transitions[].requiredCount` / `backfilledCount` expose progress.
 
@@ -142,7 +142,7 @@ Other changes:
 
 ### Field constraints
 
-`constraints` accepts only these keys; unknown keys are rejected with 422 `field_constraints_unknown_key`:
+`constraints` accepts only these keys; unknown keys are rejected with 422 `FIELD_CONSTRAINTS_UNKNOWN_KEY`:
 
 | Key | Meaning |
 | --- | --- |
@@ -316,7 +316,7 @@ await keepdx.datasets.putDatasetFieldPolicies(datasetId, {
 - `none` fields are absent from `data`; `masked` fields are masked server-side.
 - Masked/hidden fields cannot be used in filter/sort/groupBy/aggregate, and raw SQL is
   blocked for actors with restricted fields unless they hold `dataset.field.read_all`.
-- Writes to `canWrite=false` fields return 422 `field_not_writable`.
+- Writes to `canWrite=false` fields return 422 `FIELD_NOT_WRITABLE`.
 - `computed` fields cannot be more visible than their local formula dependencies.
 - `dataset_ref` labels follow the target field's policy: hidden → UUID fallback, masked → masked label.
 - Workflow/webhook payloads are rendered with the rule creator's field permissions.

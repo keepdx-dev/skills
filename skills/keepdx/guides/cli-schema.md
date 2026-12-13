@@ -205,7 +205,7 @@ Notes:
 ## Field constraints
 
 `--constraints` accepts only these keys (unknown keys are rejected with 422
-`field_constraints_unknown_key`):
+`FIELD_CONSTRAINTS_UNKNOWN_KEY`):
 
 | Key | Meaning |
 | --- | --- |
@@ -225,10 +225,10 @@ Notes:
 `fieldCode` and `dataType` are storage semantics. After a dataset is published they are
 immutable:
 
-- `fields update <fieldId> --type <new>` -> 422 `field_data_type_immutable`
-- `fields update <fieldId> --code <new>` -> 422 `field_code_immutable`
+- `fields update <fieldId> --type <new>` -> 422 `FIELD_DATA_TYPE_IMMUTABLE`
+- `fields update <fieldId> --code <new>` -> 422 `FIELD_CODE_IMMUTABLE`
 - Delete a published field and re-add the same code with a different type ->
-  422 `field_data_type_reuse_forbidden`
+  422 `FIELD_DATA_TYPE_REUSE_FORBIDDEN`
 
 To change a type, use field evolution (console or SDK; the CLI has no dedicated command yet):
 

@@ -58,7 +58,7 @@ await keepdx.datasets.deleteRecord(datasetId, recordId, rec.revision);
 ```
 
 - PATCH/DELETE send `If-Match: <revision>`; the SDK requires the `revision` argument.
-- Missing revision → 428 `PRECONDITION_REQUIRED`; stale revision → 409 `record_conflict`.
+- Missing revision → 428 `PRECONDITION_REQUIRED`; stale revision → 409 `RECORD_CONFLICT`.
   Re-fetch and retry with the new revision.
 - Batch update items accept `expectedRevision` (optional; when set, stale rows fail individually).
 

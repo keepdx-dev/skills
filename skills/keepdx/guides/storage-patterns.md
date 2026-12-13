@@ -243,7 +243,7 @@ computed                            ← virtual numeric field, one of:
                                       never written by clients
 ```
 
-Each `dataType` has compatible `uiType` values; pass a mismatched pair and the server returns 422 `field_ui_type_datatype_mismatch`. If unsure, omit `uiType` — the server picks a sensible default.
+Each `dataType` has compatible `uiType` values; pass a mismatched pair and the server returns 422 `FIELD_UI_TYPE_DATATYPE_MISMATCH`. If unsure, omit `uiType` — the server picks a sensible default.
 
 Conventions worth following:
 
