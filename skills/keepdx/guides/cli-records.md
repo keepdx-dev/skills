@@ -7,7 +7,7 @@ All custom fields live in a JSONB `data` object. Record responses contain:
 - `revision` — the optimistic-concurrency token used by patch / delete
 - `discardedFields` — keys that were not in the current published schema
 
-Table output merges `enriched`; `--json` keeps both objects.
+JSON output (the default) keeps both objects; `--table` merges `enriched` into the row.
 
 ## Create and verify
 
@@ -169,7 +169,7 @@ individual columns:
 
 `dataset.recordCount` is maintained by triggers and read in milliseconds. Preferred ways:
 
-- `keepdx datasets records list <dataset-id> --json` -> `pagination.total`
+- `keepdx datasets records list <dataset-id>` -> `pagination.total`
 - SDK `keepdx.datasets.countRecords(datasetId)`
 - SDK `keepdx.datasets.listRecords(datasetId)` -> `pagination.total`
 

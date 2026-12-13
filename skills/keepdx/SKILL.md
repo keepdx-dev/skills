@@ -1,6 +1,6 @@
 ---
 name: keepdx
-description: "Build and operate apps on keepdx with your own tools. Use the keepdx CLI for apps, datasets, schema versions, fields, records, SQL queries, notification channels, workflow rules, and feedback; use @keepdx/sdk in TypeScript app code; use @keepdx/vite-plugin-deploy to publish Vite builds and manage versions. Triggers when the user mentions keepdx, keepdx.json, datasets, schema versions, records, SQL, notifications, webhooks, workflow rules, app deployment, or imports @keepdx/sdk or @keepdx/vite-plugin-deploy."
+description: "Build and operate apps on keepdx with your own tools. Use the keepdx CLI for apps, datasets, schema versions, fields, records, SQL queries, notification channels, workflow rules, feedback, and API/page exception triage; use @keepdx/sdk in TypeScript app code; use @keepdx/vite-plugin-deploy to publish Vite builds and manage versions. Triggers when the user mentions keepdx, keepdx.json, datasets, schema versions, records, SQL, notifications, webhooks, workflow rules, app deployment, errors, exceptions, or imports @keepdx/sdk or @keepdx/vite-plugin-deploy."
 user-invocable: false
 allowed-tools: Bash(keepdx *)
 ---
@@ -58,6 +58,7 @@ If a command shown in this skill does not exist, run `keepdx upgrade` and retry.
 | Login, API keys, sessions, OAuth on custom domains          | [guides/auth.md](guides/auth.md) |
 | Model variable-shape data (documents, chat, external blobs) | [guides/storage-patterns.md](guides/storage-patterns.md) |
 | Custom domain setup and certificates                        | [guides/custom-domain.md](guides/custom-domain.md) |
+| Inspect API/page errors, triage "something broke"            | [guides/usage.md](guides/usage.md) |
 | HTTP status / error handling                                | [guides/errors.md](guides/errors.md) |
 
 When both surfaces work, prefer the CLI for one-off inspection and data fixes during
@@ -78,7 +79,7 @@ keepdx datasets publish <dataset-id> --schema-version-id <schema-version-id>
 
 # Records
 keepdx datasets records create <dataset-id> --data '{"title":"hello"}'
-keepdx datasets records list <dataset-id> --json
+keepdx datasets records list <dataset-id>
 ```
 
 Schema changes always go through a draft. A dataset has at most one draft at a time, and
@@ -132,6 +133,7 @@ export default defineConfig({
 4. **Inspect before writing.** Run `datasets get`, `fields list`, or `--describe` before
    guessing field codes or schema version ids. Guessed payloads are silently lossy:
    unknown keys are discarded and returned in `discardedFields`.
-5. **Use `--json` for anything you need to parse.** Human tables are for the user.
+5. **Output is JSON by default.** Pass `--table` only when the user asked for a
+   human-readable table. `--json` is still accepted for compatibility.
 6. **Read-only by default for demos.** Prefer a dataset with `--public-read` when showing
    data to an unauthenticated audience.

@@ -65,6 +65,9 @@ keepdx
 │   ├── create <dataset-id> --name ... --template ... --channel <id> [--channel <id2>] [--evaluation event|time] [--trigger insert|update|both] [--aggregation none|window|day|query] [--aggregation-count N] [--aggregation-window-seconds N] [--aggregation-timezone Asia/Shanghai] [--condition-json '{}'|@file] [--query-json '{}'|@file] [--schedule-json '{}'|@file] [--content-type text/plain] [--enabled=false]
 │   ├── patch <dataset-id> <rule-id> [same field flags]
 │   └── delete <dataset-id> <rule-id>
+├── usage
+│   ├── triage [--window 24h|7d|30d] [--limit N] [--table]
+│   └── exceptions [--window ...] [--source api|browser] [--code ...] [--kind ...] [--id ...] [--trace ...] [--session ...] [--limit N] [--page N] [--table]
 ├── config
 │   ├── set <key> <value>
 │   ├── get <key>
@@ -100,8 +103,9 @@ prompts for the key, and `--api-key` / `$KEEPDX_API_KEY` take the key directly.
 | ------------------------ | ------------------------------------------------------------------- |
 | `--app <code\|id>`, `-a` | Override the app (takes precedence over `$KEEPDX_APP` and `keepdx.json`) |
 | `--config <path>`        | Override the config file path                                       |
-| `--json`                 | Output JSON (for scripting and piping to `jq`)                      |
-| `--no-border`            | Render a table without a box border (kubectl-style)                 |
+| `--table`                | Render a human-readable table (JSON is the default)                 |
+| `--json`                 | Output JSON explicitly (default; kept for compatibility)            |
+| `--no-border`            | Render a table without a box border (with `--table`)                |
 | `--version`, `-v`        | Print version, commit, build date (root command only)               |
 
 ## Initialize a project directory
@@ -127,7 +131,7 @@ The generated `keepdx.json` carries only app identity, never secrets:
 ## Apps
 
 ```bash
-keepdx app list --json
+keepdx app list
 keepdx app get
 keepdx app create --code myapp --public-read
 ```
@@ -198,7 +202,7 @@ keepdx workflows create <dataset-id> \
 ```
 
 Use `--query-json @query.json`, `--schedule-json @file`, or `--condition-json @file` for
-large payloads. Add `--json` for machine-readable output. Rules fire from record changes
+large payloads. Output is JSON by default (`--table` for humans). Rules fire from record changes
 or the scheduler; there is no direct "send now" API.
 
 ## Feedback
@@ -229,19 +233,20 @@ keepdx feedback update <feedback-id> --status resolved --resolution "Fixed in co
 
 ## Error handling
 
-On 4xx/5xx the CLI prints `HTTP <status>: <body>`. The body is usually JSON with a `code`
-and `message` (for example `DRAFT_ALREADY_EXISTS`, `EMPTY_FIELDS`, `FIELD_CODE_EXISTS`).
+On failure the CLI exits non-zero and writes a JSON error to stderr by default
+(`{"error":"HTTP <status>: <body>"}`); with `--table` it writes the human `keepdx: ...`
+line instead. stdout is reserved for data.
 
 ## Tips for agent use
 
-- Always pass `--json` when parsing output.
+- Output is JSON by default; add `--table` only for human-readable tables.
 - Check whether a field exists:
-  `keepdx datasets fields list <ds> --json | jq '.[] | select(.fieldCode == "<code>")'`
+  `keepdx datasets fields list <ds> | jq '.[] | select(.fieldCode == "<code>")'`
 - Get the published schema version id:
-  `keepdx datasets schema-versions list <ds> --json | jq '.[] | select(.status == "published") | .id'`
+  `keepdx datasets schema-versions list <ds> | jq '.[] | select(.status == "published") | .id'`
 - Get the draft schema version id:
-  `keepdx datasets schema-versions list <ds> --json | jq '.[] | select(.status == "draft") | .id'`
+  `keepdx datasets schema-versions list <ds> | jq '.[] | select(.status == "draft") | .id'`
 - A dataset has at most one draft at a time; fields can only be changed on a draft.
 - `keepdx datasets query` is for analytics; use `records list` for normal reads.
 - For large result sets, use `--limit` and SQL `LIMIT` / `OFFSET`.
-- Use `keepdx datasets query <ds> --describe --json` to discover columns before writing SQL.
+- Use `keepdx datasets query <ds> --describe` to discover columns before writing SQL.

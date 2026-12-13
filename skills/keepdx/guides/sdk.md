@@ -164,8 +164,10 @@ For task-oriented CLI equivalents, see `cli-schema.md`, `cli-records.md`, and `c
    transport needs.
 2. **API-key flows go through `createKeepDXWithApiKey`.** It enforces `credentials: "omit"`
    and header injection — do not mix cookie and key by hand.
-3. **`KeepDXApiError.status` is the canonical signal.** Distinguish 401/403 (auth) from
-   404 (missing) from 5xx (retry-worthy).
+3. **Branch on `KeepDXApiError.code` when it exists; use `status` for coarse classes.**
+   `code` is the stable contract (e.g. `PRECONDITION_REQUIRED`, `RECORD_CONFLICT`);
+   `traceId` is for support and `keepdx usage exceptions --trace <id>`. Distinguish
+   401/403 (auth) from 404 (missing) from 5xx (retry-worthy) by status.
 4. **Resource methods do not accept per-request `init`.** Auth is configured on the client,
    not on the call.
 5. **`destroyDefaultClients()` is a no-op.** Safe to call during hot reload or test cleanup,

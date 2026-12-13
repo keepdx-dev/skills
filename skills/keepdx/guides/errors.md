@@ -1,14 +1,20 @@
 # Errors
 
-All non-2xx responses (and JSON parse failures) throw `KeepDXApiError`. It carries the status, raw body text, and the URL — enough to branch on and to log.
+All non-2xx responses (and JSON parse failures) throw `KeepDXApiError`. It carries the status, raw body text, the URL, and the parsed error code / message / trace id.
 
 ```ts
 class KeepDXApiError extends Error {
   readonly status: number; // HTTP status
   readonly bodyText: string; // raw response body (may be JSON string or plain text)
   readonly url: string; // full URL that failed
+  readonly traceId?: string; // server trace id (X-Keepdx-Trace-Id)
+  readonly code?: string; // stable error code, e.g. PRECONDITION_REQUIRED
+  readonly detail?: string; // human-readable server message
 }
 ```
+
+`code` is the stable branch key; `traceId` is what you give to support or
+`keepdx usage exceptions --trace <traceId>` when debugging. See `guides/usage.md`.
 
 ## Catch pattern
 
@@ -32,20 +38,14 @@ try {
     if (e.status >= 500) {
       /* retryable */
     }
-    // Parse server error body when available:
-    const body = safeJson(e.bodyText);
-    showError(body?.error ?? `HTTP ${e.status}`);
+    if (e.code === "RECORD_CONFLICT") {
+      showError("This record was changed by someone else. Refresh and retry.");
+      return null;
+    }
+    showError(e.detail ?? `HTTP ${e.status}`);
     return null;
   }
   throw e; // network / unexpected
-}
-
-function safeJson(text: string): { error?: string } | null {
-  try {
-    return JSON.parse(text);
-  } catch {
-    return null;
-  }
 }
 ```
 

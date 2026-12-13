@@ -35,7 +35,7 @@ System columns (no JSONB access needed): `id`, `datasetId`, `schemaVersionId`, `
 
 ```bash
 # Discover columns and JSONB paths
-keepdx datasets query <dataset-id> --describe --json
+keepdx datasets query <dataset-id> --describe
 
 # Aggregate
 keepdx datasets query <dataset-id> \
@@ -46,8 +46,7 @@ keepdx datasets query <dataset-id> \
     FROM records
     GROUP BY data->>'spu_code'
     ORDER BY total_qty DESC
-    LIMIT 10" \
-  --json
+    LIMIT 10"
 
 # Read SQL from a file
 keepdx datasets query <dataset-id> --sql @analysis.sql
@@ -89,8 +88,7 @@ keepdx query \
     FROM oi JOIN s ON oi.data->>'spu_code' = s.data->>'merchant_code'
     GROUP BY s.data->>'title'
     ORDER BY sales_qty DESC
-    LIMIT 10" \
-  --json
+    LIMIT 10"
 
 # Rows with no match
 keepdx query \
@@ -99,8 +97,7 @@ keepdx query \
     SELECT s.data->>'merchant_code' AS merchant_code,
            s.data->>'title' AS title
     FROM s LEFT JOIN oi ON oi.data->>'spu_code' = s.data->>'merchant_code'
-    WHERE oi.data->>'spu_code' IS NULL" \
-  --json
+    WHERE oi.data->>'spu_code' IS NULL"
 ```
 
 Notes:

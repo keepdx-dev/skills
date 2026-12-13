@@ -74,7 +74,7 @@ keepdx datasets fields list <dataset-id>
 keepdx datasets fields list <dataset-id> --schema-version-id <svId>
 
 # JSON output for scripting
-keepdx datasets fields list <dataset-id> --json | jq '.[] | select(.fieldCode == "title")'
+keepdx datasets fields list <dataset-id> | jq '.[] | select(.fieldCode == "title")'
 ```
 
 ## Field code naming
