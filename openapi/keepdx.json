@@ -67,11 +67,16 @@
               "array",
               "null"
             ]
+          },
+          "nextAfter": {
+            "format": "int64",
+            "type": "integer"
           }
         },
         "required": [
           "items",
-          "hasMore"
+          "hasMore",
+          "nextAfter"
         ],
         "type": "object"
       },
