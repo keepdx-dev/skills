@@ -14,6 +14,20 @@ pnpm add @keepdx/vite-plugin-deploy      # pnpm
 
 Requires Vite ≥ 5.0 and a runtime with global `fetch`.
 
+## Connect an existing project
+
+From the app detail page, or run this in the project root:
+
+```sh
+curl -fsSL https://get.keepdx.com/install.sh | sh
+keepdx auth login
+keepdx setup --project <orgSlug>/<appCode>
+```
+
+The organization is required because app codes are only unique within an organization.
+`keepdx setup` writes `keepdx.json`, installs `@keepdx/sdk` and
+`@keepdx/vite-plugin-deploy`, and prints the Vite config snippet.
+
 ## Project file: keepdx.json
 
 The plugin and the CLI read `keepdx.json` from the project root (walking up parent
@@ -45,7 +59,7 @@ export default defineConfig({
     // and proxies /api to the production console in dev.
     keepdxApp(),
     deployPlugin({
-      apiKey: process.env.DEPLOY_API_KEY!,
+      apiKey: process.env.KEEPDX_API_KEY!,
       // appId omitted: read from keepdx.json
     }),
   ],
@@ -53,7 +67,7 @@ export default defineConfig({
 ```
 
 ```bash
-DEPLOY_API_KEY=your-api-key vite build
+KEEPDX_API_KEY=your-api-key vite build
 ```
 
 The API base defaults to `https://console.keepdx.com/api`.
@@ -74,7 +88,7 @@ import { deploy } from "@keepdx/vite-plugin-deploy";
 
 const result = await deploy({
   appId: "my-app",
-  apiKey: process.env.DEPLOY_API_KEY!,
+  apiKey: process.env.KEEPDX_API_KEY!,
   outDir: "dist",
   autoActivate: true,
 });

@@ -111,6 +111,10 @@ See `guides/sdk.md` for the entry points and the full resource map.
 
 ## 60-second deploy path
 
+For an existing Vite project, `keepdx setup --project <orgSlug>/<appCode>` writes
+`keepdx.json`, installs the plugin and SDK, and prints the Vite config snippet. The
+organization is required because app codes are only unique within an organization.
+
 ```bash
 bun add @keepdx/vite-plugin-deploy
 ```
@@ -121,7 +125,7 @@ import { defineConfig } from "vite";
 import { deployPlugin, keepdxApp } from "@keepdx/vite-plugin-deploy";
 
 export default defineConfig({
-  plugins: [keepdxApp(), deployPlugin({ apiKey: process.env.DEPLOY_API_KEY! })],
+  plugins: [keepdxApp(), deployPlugin({ apiKey: process.env.KEEPDX_API_KEY! })],
 });
 ```
 

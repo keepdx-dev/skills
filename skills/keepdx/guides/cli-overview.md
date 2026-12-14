@@ -23,6 +23,7 @@ keepdx app get            # the app this directory resolves to
 
 ```
 keepdx
+├── setup --project <orgSlug|orgId>/<appCode> [--no-install]
 ├── init --app <code|id> [--tenant <orgId>] [--force]
 ├── app
 │   ├── list [--tenant-id <orgId>] [--page N] [--page-size N]
