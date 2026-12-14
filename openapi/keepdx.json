@@ -53,6 +53,146 @@
         ],
         "type": "object"
       },
+      "AdminSessionEventsOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "hasMore": {
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Envelope"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "hasMore"
+        ],
+        "type": "object"
+      },
+      "AdminSessionListOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "hasMore": {
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AdminSessionResponse"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "hasMore"
+        ],
+        "type": "object"
+      },
+      "AdminSessionResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "appCode": {
+            "type": "string"
+          },
+          "appName": {
+            "type": "string"
+          },
+          "bytes": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "current": {
+            "type": "boolean"
+          },
+          "deletedAt": {
+            "type": "string"
+          },
+          "endedAt": {
+            "type": "string"
+          },
+          "entryCount": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "id": {
+            "type": "string"
+          },
+          "lastActiveAt": {
+            "type": "string"
+          },
+          "organizationId": {
+            "type": "string"
+          },
+          "organizationName": {
+            "type": "string"
+          },
+          "organizationSlug": {
+            "type": "string"
+          },
+          "piSessionId": {
+            "type": "string"
+          },
+          "sandboxId": {
+            "type": "string"
+          },
+          "sandboxPublicId": {
+            "type": "string"
+          },
+          "startedAt": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "titleSource": {
+            "type": "string"
+          },
+          "userEmail": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "userName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "sandboxId",
+          "sandboxPublicId",
+          "organizationId",
+          "organizationName",
+          "organizationSlug",
+          "userId",
+          "userEmail",
+          "userName",
+          "appCode",
+          "appName",
+          "piSessionId",
+          "state",
+          "title",
+          "titleSource",
+          "entryCount",
+          "bytes",
+          "current",
+          "startedAt",
+          "lastActiveAt"
+        ],
+        "type": "object"
+      },
       "AggSelectItem": {
         "additionalProperties": false,
         "properties": {
@@ -5180,6 +5320,241 @@
         "summary": "平台 UV 明细",
         "tags": [
           "Observability"
+        ]
+      }
+    },
+    "/api/admin/sandbox-sessions": {
+      "get": {
+        "description": "跨组织、跨用户的会话归档诊断视图。默认只返回未删除的会话，按最近活跃倒序；包含组织/用户/应用、标题、状态、条目数、归档字节数与是否仍是该应用当前会话。参数为空表示不过滤。\n数据来自 sandboxSession / sandboxSessionEntry 的只读 SECURITY DEFINER 函数（迁移 0087），入口由 ADMIN_CONSOLE_EMAILS 守卫。",
+        "operationId": "adminListSandboxSessions",
+        "parameters": [
+          {
+            "description": "会话行 UUID（详情用；列表勿传）",
+            "explode": false,
+            "in": "query",
+            "name": "sessionId",
+            "schema": {
+              "description": "会话行 UUID（详情用；列表勿传）",
+              "type": "string"
+            }
+          },
+          {
+            "description": "组织 UUID",
+            "explode": false,
+            "in": "query",
+            "name": "organizationId",
+            "schema": {
+              "description": "组织 UUID",
+              "type": "string"
+            }
+          },
+          {
+            "description": "用户 UUID",
+            "explode": false,
+            "in": "query",
+            "name": "userId",
+            "schema": {
+              "description": "用户 UUID",
+              "type": "string"
+            }
+          },
+          {
+            "description": "应用 code（精确匹配）",
+            "explode": false,
+            "in": "query",
+            "name": "appCode",
+            "schema": {
+              "description": "应用 code（精确匹配）",
+              "type": "string"
+            }
+          },
+          {
+            "description": "active / ended；空 = 全部",
+            "explode": false,
+            "in": "query",
+            "name": "state",
+            "schema": {
+              "description": "active / ended；空 = 全部",
+              "type": "string"
+            }
+          },
+          {
+            "description": "子串搜索：标题 / piSessionId / appCode / 用户邮箱 / 组织名 / 应用名",
+            "explode": false,
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "description": "子串搜索：标题 / piSessionId / appCode / 用户邮箱 / 组织名 / 应用名",
+              "type": "string"
+            }
+          },
+          {
+            "description": "true 时包含软删除会话",
+            "explode": false,
+            "in": "query",
+            "name": "includeDeleted",
+            "schema": {
+              "description": "true 时包含软删除会话",
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "默认 50，上限 100",
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "description": "默认 50，上限 100",
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "默认 0，上限 10000",
+            "explode": false,
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "description": "默认 0，上限 10000",
+              "format": "int32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminSessionListOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "全平台会话归档列表（平台管理员）",
+        "tags": [
+          "SandboxAdmin"
+        ]
+      }
+    },
+    "/api/admin/sandbox-sessions/{id}": {
+      "get": {
+        "operationId": "adminGetSandboxSession",
+        "parameters": [
+          {
+            "description": "会话行 UUID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "会话行 UUID",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminSessionResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "单个会话归档的元数据（平台管理员，含已软删除）",
+        "tags": [
+          "SandboxAdmin"
+        ]
+      }
+    },
+    "/api/admin/sandbox-sessions/{id}/events": {
+      "get": {
+        "description": "响应形状与用户侧 GET /api/sandbox/{publicId}/sessions/{sessionId}/events 相同，用最后一条的 seq（= ordinal）作为下一页的 after。翻译复用 TranslateTranscript。",
+        "operationId": "adminGetSandboxSessionEvents",
+        "parameters": [
+          {
+            "description": "会话行 UUID",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "会话行 UUID",
+              "type": "string"
+            }
+          },
+          {
+            "description": "ordinal 游标（取严格大于它的条目），首次传 0",
+            "explode": false,
+            "in": "query",
+            "name": "after",
+            "schema": {
+              "description": "ordinal 游标（取严格大于它的条目），首次传 0",
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "默认 500，上限 1000",
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "description": "默认 500，上限 1000",
+              "format": "int32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminSessionEventsOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "回放任意会话归档（平台管理员，含已软删除）",
+        "tags": [
+          "SandboxAdmin"
         ]
       }
     },
