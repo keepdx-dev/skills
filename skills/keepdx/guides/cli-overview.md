@@ -104,7 +104,6 @@ prompts for the key, and `--api-key` / `$KEEPDX_API_KEY` take the key directly.
 | `--app <code\|id>`, `-a` | Override the app (takes precedence over `$KEEPDX_APP` and `keepdx.json`) |
 | `--config <path>`        | Override the config file path                                       |
 | `--table`                | Human terminal only — **agents must never pass this**               |
-| `--json`                 | Output JSON explicitly (default; kept for compatibility)            |
 | `--no-border`            | Render a table without a box border (with `--table`)                |
 | `--version`, `-v`        | Print version, commit, build date (root command only)               |
 

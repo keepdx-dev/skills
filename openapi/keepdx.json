@@ -4204,7 +4204,7 @@
             "type": "string"
           },
           "title": {
-            "description": "首条用户消息截断 80 字符",
+            "description": "启发式或 LLM 生成的短标题；用户可手动改名",
             "type": "string"
           }
         },
@@ -11733,7 +11733,7 @@
         ]
       },
       "patch": {
-        "description": "覆盖自动生成的标题（首条用户消息截断 80 字符）。首尾空白会被 trim；trim 后为空、或超过 120 个字符（按 rune 数）返回 400 INVALID_SESSION_TITLE。响应回 trim 后的值，客户端应以它为准更新本地行。★ 与删除不同，当前进行中（active）的会话也可以改名 —— 标题只是个标签。★ 不会被归档器冲掉：那边写的是 COALESCE(title, …)，只在 NULL 时回填。★ 不影响排序：改名不是一次活跃，lastActiveAt 刻意不动。已删除的会话返回 404。",
+        "description": "覆盖自动生成的标题（首条用户消息提炼的启发式短标题；首轮结束后可能被异步 LLM 精修）。首尾空白会被 trim；trim 后为空、或超过 120 个字符（按 rune 数）返回 400 INVALID_SESSION_TITLE。响应回 trim 后的值，客户端应以它为准更新本地行。★ 与删除不同，当前进行中（active）的会话也可以改名 —— 标题只是个标签。★ 手动改名会把 titleSource 置为 manual：归档器与异步 LLM 都不会再覆盖它。★ 不影响排序：改名不是一次活跃，lastActiveAt 刻意不动。已删除的会话返回 404",
         "operationId": "renameSandboxSession",
         "parameters": [
           {
