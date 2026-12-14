@@ -20,7 +20,7 @@ This installs one skill that covers three surfaces:
 ## Prerequisite
 
 ```bash
-curl -fsSL https://code.inc.keepdx.com/keepdx/core/raw/branch/main/go/keepdx-cli/install.sh | sh
+curl -fsSL https://get.keepdx.com/install.sh | sh
 keepdx auth login
 ```
 
@@ -33,7 +33,7 @@ Never paste an API key into an agent conversation, and never commit one to `keep
 
 ## Version
 
-- CLI: `0.0.74`
-- Source commit: `dd2d31d7`
+- CLI: `0.0.75`
+- Source commit: `ffe5ea1c`
 
 Generated files are deterministic: the same source produces the same content.

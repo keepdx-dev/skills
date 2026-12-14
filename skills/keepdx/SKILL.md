@@ -43,7 +43,7 @@ do not ask for an API key there. `keepdx auth status` reports `auth: auto`.
 ## Install
 
 ```bash
-curl -fsSL https://code.inc.keepdx.com/keepdx/core/raw/branch/main/go/keepdx-cli/install.sh | sh
+curl -fsSL https://get.keepdx.com/install.sh | sh
 keepdx auth login
 ```
 
