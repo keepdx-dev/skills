@@ -4765,7 +4765,7 @@
             "format": "int64",
             "type": "integer"
           },
-          "costUsd": {
+          "costCny": {
             "format": "double",
             "type": [
               "number",
@@ -4793,7 +4793,7 @@
           "cacheReadTokens",
           "cacheWriteTokens",
           "totalTokens",
-          "costUsd"
+          "costCny"
         ],
         "type": "object"
       },
@@ -4808,7 +4808,7 @@
             "format": "int64",
             "type": "integer"
           },
-          "costUsd": {
+          "costCny": {
             "format": "double",
             "type": [
               "number",
@@ -4834,7 +4834,7 @@
           "cacheReadTokens",
           "cacheWriteTokens",
           "totalTokens",
-          "costUsd"
+          "costCny"
         ],
         "type": "object"
       },
@@ -4858,7 +4858,7 @@
             "format": "int64",
             "type": "integer"
           },
-          "costUsd": {
+          "costCny": {
             "format": "double",
             "type": [
               "number",
@@ -4896,7 +4896,7 @@
           "cacheReadTokens",
           "cacheWriteTokens",
           "totalTokens",
-          "costUsd"
+          "costCny"
         ],
         "type": "object"
       },
