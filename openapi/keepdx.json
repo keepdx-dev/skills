@@ -53,6 +53,66 @@
         ],
         "type": "object"
       },
+      "AdminOrgUsageRow": {
+        "additionalProperties": false,
+        "properties": {
+          "activeApps": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "activeUsers": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "organizationId": {
+            "type": "string"
+          },
+          "organizationName": {
+            "type": "string"
+          },
+          "organizationSlug": {
+            "type": "string"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/UsageTotals"
+          },
+          "window": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "organizationId",
+          "organizationName",
+          "organizationSlug",
+          "window",
+          "totals",
+          "activeUsers",
+          "activeApps"
+        ],
+        "type": "object"
+      },
+      "AdminOrgsOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AdminOrgUsageRow"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "window": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "window",
+          "items"
+        ],
+        "type": "object"
+      },
       "AdminSessionEventsOutputBody": {
         "additionalProperties": false,
         "properties": {
@@ -501,6 +561,34 @@
         "required": [
           "roles",
           "permissions"
+        ],
+        "type": "object"
+      },
+      "AppUsageBody": {
+        "additionalProperties": false,
+        "properties": {
+          "since": {
+            "type": "string"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/UsageTotals"
+          },
+          "users": {
+            "items": {
+              "$ref": "#/components/schemas/UsageUser"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "window": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "window",
+          "totals"
         ],
         "type": "object"
       },
@@ -3012,6 +3100,53 @@
         ],
         "type": "object"
       },
+      "OrgUsageBody": {
+        "additionalProperties": false,
+        "properties": {
+          "apps": {
+            "items": {
+              "$ref": "#/components/schemas/UsageApp"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "organizationId": {
+            "type": "string"
+          },
+          "organizationName": {
+            "type": "string"
+          },
+          "since": {
+            "type": "string"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/UsageTotals"
+          },
+          "users": {
+            "items": {
+              "$ref": "#/components/schemas/UsageUser"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "window": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "organizationId",
+          "organizationName",
+          "window",
+          "totals",
+          "apps",
+          "users"
+        ],
+        "type": "object"
+      },
       "Pagination": {
         "additionalProperties": false,
         "properties": {
@@ -4613,6 +4748,158 @@
         ],
         "type": "object"
       },
+      "UsageApp": {
+        "additionalProperties": false,
+        "properties": {
+          "appId": {
+            "type": "string"
+          },
+          "appName": {
+            "type": "string"
+          },
+          "cacheReadTokens": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "cacheWriteTokens": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "costUsd": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "inputTokens": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "outputTokens": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "totalTokens": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "appId",
+          "appName",
+          "inputTokens",
+          "outputTokens",
+          "cacheReadTokens",
+          "cacheWriteTokens",
+          "totalTokens",
+          "costUsd"
+        ],
+        "type": "object"
+      },
+      "UsageTotals": {
+        "additionalProperties": false,
+        "properties": {
+          "cacheReadTokens": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "cacheWriteTokens": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "costUsd": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "inputTokens": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "outputTokens": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "totalTokens": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "inputTokens",
+          "outputTokens",
+          "cacheReadTokens",
+          "cacheWriteTokens",
+          "totalTokens",
+          "costUsd"
+        ],
+        "type": "object"
+      },
+      "UsageUser": {
+        "additionalProperties": false,
+        "properties": {
+          "apps": {
+            "items": {
+              "$ref": "#/components/schemas/UsageApp"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "cacheReadTokens": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "cacheWriteTokens": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "costUsd": {
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "email": {
+            "type": "string"
+          },
+          "inputTokens": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "outputTokens": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "totalTokens": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "userId",
+          "email",
+          "name",
+          "inputTokens",
+          "outputTokens",
+          "cacheReadTokens",
+          "cacheWriteTokens",
+          "totalTokens",
+          "costUsd"
+        ],
+        "type": "object"
+      },
       "UvBody": {
         "additionalProperties": false,
         "properties": {
@@ -4815,6 +5102,96 @@
         "summary": "平台错误码注册表",
         "tags": [
           "ErrorCodes"
+        ]
+      }
+    },
+    "/api/admin/model-usage/orgs": {
+      "get": {
+        "operationId": "adminModelUsageOrgs",
+        "parameters": [
+          {
+            "explode": false,
+            "in": "query",
+            "name": "window",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminOrgsOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "平台管理后台：组织模型用量列表",
+        "tags": [
+          "ModelUsage"
+        ]
+      }
+    },
+    "/api/admin/model-usage/orgs/{orgId}": {
+      "get": {
+        "operationId": "adminModelUsageOrg",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "orgId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "window",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrgUsageBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "平台管理后台：单个组织的模型用量",
+        "tags": [
+          "ModelUsage"
         ]
       }
     },
@@ -6808,6 +7185,55 @@
         "summary": "列出当前用户在**所有组织**里可见的应用（打平）",
         "tags": [
           "Apps"
+        ]
+      }
+    },
+    "/api/apps/{appId}/model-usage": {
+      "get": {
+        "operationId": "appModelUsage",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "appId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "window",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppUsageBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "应用模型用量（token + new-api 金额）",
+        "tags": [
+          "ModelUsage"
         ]
       }
     },
@@ -11149,6 +11575,55 @@
         ]
       }
     },
+    "/api/orgs/{orgId}/model-usage": {
+      "get": {
+        "operationId": "orgModelUsage",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "orgId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "window",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrgUsageBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "组织模型用量（owner/admin）",
+        "tags": [
+          "ModelUsage"
+        ]
+      }
+    },
     "/api/public/client-error": {
       "post": {
         "operationId": "observabilityClientError",
@@ -11746,7 +12221,7 @@
     },
     "/api/sandbox/{publicId}/llm-key/rotate": {
       "post": {
-        "description": "删除 new-api 上该 (组织, 用户) 的旧 token，创建新 token，更新 Secret 后重建 Pod。旧 token 立即失效；正在运行的那一轮 agent 会被打断（env 不会热更新）。",
+        "description": "删除 new-api 上该 (组织, 用户) 在所有应用下的旧 token，然后重建 Pod；bridge 启动项目时按 (用户, 应用) 重新取新 key。旧 token 立即失效；正在运行的那一轮 agent 会被打断。",
         "operationId": "rotateSandboxLLMKey",
         "parameters": [
           {
