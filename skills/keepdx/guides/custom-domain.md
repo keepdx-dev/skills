@@ -17,6 +17,26 @@ automatically by the edge (Let's Encrypt HTTP-01) once the domain points at keep
    30 seconds to 2 minutes after verification, provided the CNAME is live and port 80
    reaches the edge.
 
+## CLI
+
+The app comes from `--app <code|id>`, `$KEEPDX_APP`, or `keepdx.json`.
+
+```bash
+keepdx app domain set app.customer.com   # bind / rebind (resets verification)
+keepdx app domain verify                 # check the _keepdx-verify TXT record
+keepdx app domain check                  # probe the HTTPS certificate on demand
+keepdx app domain unset                  # unbind
+```
+
+JSON output is the default; add `--table` for a human-readable view. The returned app
+object contains the same custom-domain fields listed below.
+
+## Console UI
+
+In the user console, open the app → Settings → Custom domain. Enter the domain, bind it,
+add the TXT and CNAME records shown there, click "Verify DNS", then optionally
+"Check certificate". The app overview also shows the bound domain and certificate status.
+
 ## SDK methods
 
 ```ts

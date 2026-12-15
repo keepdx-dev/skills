@@ -28,7 +28,12 @@ keepdx
 ├── app
 │   ├── list [--tenant-id <orgId>] [--page N] [--page-size N]
 │   ├── get
-│   └── create --code <code> [--tenant-id <orgId>] [--public-read] [--meta '{}']
+│   ├── create --code <code> [--tenant-id <orgId>] [--public-read] [--meta '{}']
+│   └── domain
+│       ├── set <domain>
+│       ├── unset
+│       ├── verify
+│       └── check
 ├── datasets (alias: ds)
 │   ├── list [--page N] [--page-size N]
 │   ├── get <dataset-id>
@@ -134,6 +139,12 @@ The generated `keepdx.json` carries only app identity, never secrets:
 keepdx app list
 keepdx app get
 keepdx app create --code myapp --public-read
+
+# Custom domain (bind → DNS TXT/CNAME → verify → check certificate)
+keepdx app domain set app.customer.com
+keepdx app domain verify
+keepdx app domain check
+keepdx app domain unset
 ```
 
 ## App resolution order
