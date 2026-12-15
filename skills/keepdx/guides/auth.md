@@ -43,8 +43,10 @@ await auth.signInWithEmailCode("you@example.com", code);
 // The session cookie is set; keep using the `auth` / `keepdx` singletons.
 ```
 
-Password sign-in (`auth.signInWithEmail`) and passkeys remain available as
-secondary methods.
+Password sign-in has been removed. There are exactly two sign-in methods:
+**email verification code** (default; first verification creates the account) and
+**passkeys** (add one from the Passkeys page after signing in, then sign in with a
+single click and no email).
 
 ## Mode 2: API key
 
@@ -85,7 +87,7 @@ await writer.datasets.createRecord(datasetId, { schemaVersionId: svId, data: ite
 
 ## Mode 3: OAuth — Sign in with keepdx (custom domains)
 
-For apps deployed on the customer's own domain (CNAME to keepdx). Passwords are only ever entered on the keepdx login page; the custom domain only handles a one-time authorization code. Flow: OAuth 2.0 Authorization Code + PKCE.
+For apps deployed on the customer's own domain (CNAME to keepdx). Credentials are only ever entered on the keepdx login page; the custom domain only handles a one-time authorization code. Flow: OAuth 2.0 Authorization Code + PKCE.
 
 ```ts
 // 1. Protected route: not logged in → start OAuth login
