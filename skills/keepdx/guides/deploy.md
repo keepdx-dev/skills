@@ -112,7 +112,8 @@ const result = await deploy({
 ## Publish flow
 
 1. **Scan artifacts** — reads Vite `build.outDir` (default `dist`) and collects path / MIME /
-   size recursively.
+   size recursively. If `dist/keepdx.site.json` exists, it is attached as the version's site page
+   manifest so the app's pages can be selected in a site menu.
 2. **Create draft** — `POST /api/app-versions` with `version` + `files[]`. The API returns the
    draft `version` object plus a presigned `uploadUrl` per file and an `s3Prefix`.
 3. **Upload to S3** — one `PUT` per file to the presigned URL, bypassing the keepdx API. Any
