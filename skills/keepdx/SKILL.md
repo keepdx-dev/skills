@@ -1,6 +1,6 @@
 ---
 name: keepdx
-description: "Build and operate apps on keepdx with your own tools. Use the keepdx CLI for apps, datasets, schema versions, fields, records, SQL queries, notification channels, workflow rules, feedback, and API/page exception triage; use @keepdx/sdk in TypeScript app code; use @keepdx/vite-plugin-deploy to publish Vite builds and manage versions. Triggers when the user mentions keepdx, keepdx.json, datasets, schema versions, records, SQL, notifications, webhooks, workflow rules, app deployment, errors, exceptions, or imports @keepdx/sdk or @keepdx/vite-plugin-deploy."
+description: "Build and operate apps on keepdx with your own tools. Use the keepdx CLI for apps, datasets, schema versions, fields, records, SQL queries, notification channels, workflow rules, feedback, and API/page exception triage; use @keepdx/sdk in TypeScript app code; use @keepdx/vite-plugin-deploy to publish Vite builds and manage versions. Triggers when the user mentions keepdx, keepdx.json, sites, menus, datasets, schema versions, records, SQL, notifications, webhooks, workflow rules, app deployment, errors, exceptions, or imports @keepdx/sdk or @keepdx/vite-plugin-deploy."
 user-invocable: false
 allowed-tools: Bash(keepdx *)
 ---
@@ -63,6 +63,7 @@ If a command shown in this skill does not exist, run `keepdx upgrade` and retry.
 | Login, API keys, sessions, OAuth on custom domains          | [guides/auth.md](guides/auth.md) |
 | Model variable-shape data (documents, chat, external blobs) | [guides/storage-patterns.md](guides/storage-patterns.md) |
 | Custom domain setup and certificates                        | [guides/custom-domain.md](guides/custom-domain.md) |
+| Create a site, manage its menu versions, apply and publish  | [guides/sites.md](guides/sites.md) |
 | Inspect API/page errors, triage "something broke"            | [guides/usage.md](guides/usage.md) |
 | HTTP status / error handling                                | [guides/errors.md](guides/errors.md) |
 

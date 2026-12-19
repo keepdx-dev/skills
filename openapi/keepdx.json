@@ -564,6 +564,35 @@
         ],
         "type": "object"
       },
+      "AppSitePageResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "capabilities": {
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "key": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "path"
+        ],
+        "type": "object"
+      },
       "AppUsageBody": {
         "additionalProperties": false,
         "properties": {
@@ -589,6 +618,18 @@
         "required": [
           "window",
           "totals"
+        ],
+        "type": "object"
+      },
+      "ApplySiteMenuInputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "revisionId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "revisionId"
         ],
         "type": "object"
       },
@@ -1253,6 +1294,22 @@
             "type": "string"
           }
         },
+        "type": "object"
+      },
+      "CreateSiteInputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "name"
+        ],
         "type": "object"
       },
       "CreateVersionInputBody": {
@@ -2641,6 +2698,38 @@
         ],
         "type": "object"
       },
+      "ListAppSitePagesOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "appId": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "pages": {
+            "items": {
+              "$ref": "#/components/schemas/AppSitePageResponse"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "runtimeVersion": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "appId",
+          "pages"
+        ],
+        "type": "object"
+      },
       "ListAppsAllTenantsOutputBody": {
         "additionalProperties": false,
         "properties": {
@@ -2958,6 +3047,46 @@
         ],
         "type": "object"
       },
+      "ListSiteRevisionsOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SiteRevisionResponse"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "ListSitesOutputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SiteSummary"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          }
+        },
+        "required": [
+          "items",
+          "pagination"
+        ],
+        "type": "object"
+      },
       "ListVersionsOutputBody": {
         "additionalProperties": false,
         "properties": {
@@ -3012,6 +3141,33 @@
           "createdAt",
           "email",
           "name"
+        ],
+        "type": "object"
+      },
+      "MenuRevisionResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "config": {},
+          "createdAt": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "menuId": {
+            "type": "string"
+          },
+          "version": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "menuId",
+          "version",
+          "config",
+          "createdAt"
         ],
         "type": "object"
       },
@@ -3144,6 +3300,59 @@
           "totals",
           "apps",
           "users"
+        ],
+        "type": "object"
+      },
+      "OverviewBody": {
+        "additionalProperties": false,
+        "properties": {
+          "apps": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "datasets": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "organizations": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "recentLogins": {
+            "items": {
+              "$ref": "#/components/schemas/RecentLogin"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "records": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "sandboxSessions": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "sandboxes": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "users": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "organizations",
+          "users",
+          "apps",
+          "datasets",
+          "records",
+          "sandboxes",
+          "sandboxSessions",
+          "recentLogins"
         ],
         "type": "object"
       },
@@ -3777,6 +3986,30 @@
         ],
         "type": "object"
       },
+      "RecentLogin": {
+        "additionalProperties": false,
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "loginAt": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "userId",
+          "email",
+          "name",
+          "loginAt"
+        ],
+        "type": "object"
+      },
       "RecordDataBody": {
         "additionalProperties": false,
         "properties": {
@@ -4204,6 +4437,87 @@
         ],
         "type": "object"
       },
+      "RuntimePage": {
+        "additionalProperties": false,
+        "properties": {
+          "appId": {
+            "type": "string"
+          },
+          "css": {
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "entry": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          },
+          "pageKey": {
+            "type": "string"
+          },
+          "runtimeVersion": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "pageKey",
+          "appId",
+          "css"
+        ],
+        "type": "object"
+      },
+      "RuntimeResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "brand": {},
+          "menu": {},
+          "pages": {
+            "items": {
+              "$ref": "#/components/schemas/RuntimePage"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "revisionId": {
+            "type": "string"
+          },
+          "siteCode": {
+            "type": "string"
+          },
+          "siteId": {
+            "type": "string"
+          },
+          "siteName": {
+            "type": "string"
+          },
+          "templateKey": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "siteId",
+          "siteCode",
+          "siteName",
+          "revisionId",
+          "templateKey",
+          "brand",
+          "menu",
+          "pages"
+        ],
+        "type": "object"
+      },
       "SandboxResponse": {
         "additionalProperties": false,
         "properties": {
@@ -4324,6 +4638,16 @@
           "ordinal",
           "entry",
           "createdAt"
+        ],
+        "type": "object"
+      },
+      "SaveSiteMenuInputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "config": {}
+        },
+        "required": [
+          "config"
         ],
         "type": "object"
       },
@@ -4534,6 +4858,124 @@
         ],
         "type": "object"
       },
+      "SiteDetail": {
+        "additionalProperties": false,
+        "properties": {
+          "draft": {
+            "$ref": "#/components/schemas/SiteRevisionResponse"
+          },
+          "published": {
+            "$ref": "#/components/schemas/SiteRevisionResponse"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "SiteMenuResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "currentRevisionId": {
+            "type": "string"
+          },
+          "draftMenuRevisionId": {
+            "type": "string"
+          },
+          "menuId": {
+            "type": "string"
+          },
+          "publishedMenuRevisionId": {
+            "type": "string"
+          },
+          "revisions": {
+            "items": {
+              "$ref": "#/components/schemas/MenuRevisionResponse"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "revisions"
+        ],
+        "type": "object"
+      },
+      "SiteRevisionResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "brand": {},
+          "createdAt": {
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "menuRevisionId": {
+            "type": "string"
+          },
+          "roles": {},
+          "siteId": {
+            "type": "string"
+          },
+          "templateKey": {
+            "type": "string"
+          },
+          "version": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "siteId",
+          "version",
+          "templateKey",
+          "roles",
+          "brand",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "SiteSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "draftRevisionId": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "publishedRevisionId": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "name",
+          "createdAt",
+          "updatedAt"
+        ],
+        "type": "object"
+      },
       "SubmitFeedbackInputBody": {
         "additionalProperties": false,
         "properties": {
@@ -4721,6 +5163,22 @@
         },
         "required": [
           "role"
+        ],
+        "type": "object"
+      },
+      "UpdateSiteConfigInputBody": {
+        "additionalProperties": false,
+        "properties": {
+          "brand": {},
+          "name": {
+            "type": "string"
+          },
+          "templateKey": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "templateKey"
         ],
         "type": "object"
       },
@@ -5702,6 +6160,38 @@
         "summary": "平台 UV 明细",
         "tags": [
           "Observability"
+        ]
+      }
+    },
+    "/api/admin/overview": {
+      "get": {
+        "description": "跨租户统计组织、用户、应用、数据集、记录、沙箱与会话总量。数据来自 request.\"adminPlatformOverview\"()（迁移 0090），入口由 ADMIN_CONSOLE_EMAILS 守卫。",
+        "operationId": "adminPlatformOverview",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OverviewBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "平台系统体量总览（平台管理员）",
+        "tags": [
+          "Admin"
         ]
       }
     },
@@ -7728,6 +8218,54 @@
         "summary": "应用 UV 明细",
         "tags": [
           "Observability"
+        ]
+      }
+    },
+    "/api/apps/{appId}/site-pages": {
+      "get": {
+        "operationId": "listAppSitePages",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Tenant-Id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "appId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListAppSitePagesOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "列出应用当前发布版本上报的站点页面",
+        "tags": [
+          "App versions"
         ]
       }
     },
@@ -12962,6 +13500,623 @@
         "summary": "创建字段",
         "tags": [
           "Fields"
+        ]
+      }
+    },
+    "/api/site-runtime/resolve": {
+      "get": {
+        "operationId": "resolvePublicSiteRuntime",
+        "parameters": [
+          {
+            "explode": false,
+            "in": "query",
+            "name": "host",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RuntimeResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "按公开站点域名解析运行配置",
+        "tags": [
+          "Sites"
+        ]
+      }
+    },
+    "/api/sites": {
+      "get": {
+        "operationId": "listSites",
+        "parameters": [
+          {
+            "description": "组织 ID（缺省用会话 active org / 用户唯一组织）",
+            "in": "header",
+            "name": "X-Tenant-Id",
+            "schema": {
+              "description": "组织 ID（缺省用会话 active org / 用户唯一组织）",
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "default": 1,
+              "format": "int64",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "pageSize",
+            "schema": {
+              "default": 20,
+              "format": "int64",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListSitesOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "列出组织站点",
+        "tags": [
+          "Sites"
+        ]
+      },
+      "post": {
+        "operationId": "createSite",
+        "parameters": [
+          {
+            "description": "组织 ID（缺省用会话 active org / 用户唯一组织）",
+            "in": "header",
+            "name": "X-Tenant-Id",
+            "schema": {
+              "description": "组织 ID（缺省用会话 active org / 用户唯一组织）",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSiteInputBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiteDetail"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "创建站点（先不配置菜单和模板）",
+        "tags": [
+          "Sites"
+        ]
+      }
+    },
+    "/api/sites/{siteId}": {
+      "get": {
+        "operationId": "getSite",
+        "parameters": [
+          {
+            "description": "组织 ID（缺省用会话 active org / 用户唯一组织）",
+            "in": "header",
+            "name": "X-Tenant-Id",
+            "schema": {
+              "description": "组织 ID（缺省用会话 active org / 用户唯一组织）",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "siteId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiteDetail"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "查询站点及草稿/发布版本",
+        "tags": [
+          "Sites"
+        ]
+      }
+    },
+    "/api/sites/{siteId}/config": {
+      "patch": {
+        "operationId": "updateSiteConfig",
+        "parameters": [
+          {
+            "description": "组织 ID（缺省用会话 active org / 用户唯一组织）",
+            "in": "header",
+            "name": "X-Tenant-Id",
+            "schema": {
+              "description": "组织 ID（缺省用会话 active org / 用户唯一组织）",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "siteId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSiteConfigInputBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiteDetail"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "保存站点配置（名称/模板/品牌），不影响菜单",
+        "tags": [
+          "Sites"
+        ]
+      }
+    },
+    "/api/sites/{siteId}/menu": {
+      "get": {
+        "operationId": "getSiteMenu",
+        "parameters": [
+          {
+            "description": "组织 ID（缺省用会话 active org / 用户唯一组织）",
+            "in": "header",
+            "name": "X-Tenant-Id",
+            "schema": {
+              "description": "组织 ID（缺省用会话 active org / 用户唯一组织）",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "siteId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiteMenuResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "查询站点菜单、版本与站点引用状态",
+        "tags": [
+          "Sites"
+        ]
+      },
+      "put": {
+        "operationId": "saveSiteMenu",
+        "parameters": [
+          {
+            "description": "组织 ID（缺省用会话 active org / 用户唯一组织）",
+            "in": "header",
+            "name": "X-Tenant-Id",
+            "schema": {
+              "description": "组织 ID（缺省用会话 active org / 用户唯一组织）",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "siteId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveSiteMenuInputBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiteMenuResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "保存新的菜单版本（不自动应用到站点）",
+        "tags": [
+          "Sites"
+        ]
+      }
+    },
+    "/api/sites/{siteId}/menu/apply": {
+      "post": {
+        "operationId": "applySiteMenu",
+        "parameters": [
+          {
+            "description": "组织 ID（缺省用会话 active org / 用户唯一组织）",
+            "in": "header",
+            "name": "X-Tenant-Id",
+            "schema": {
+              "description": "组织 ID（缺省用会话 active org / 用户唯一组织）",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "siteId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApplySiteMenuInputBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiteDetail"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "把指定菜单版本应用到站点草稿",
+        "tags": [
+          "Sites"
+        ]
+      }
+    },
+    "/api/sites/{siteId}/publish": {
+      "post": {
+        "operationId": "publishSite",
+        "parameters": [
+          {
+            "description": "组织 ID（缺省用会话 active org / 用户唯一组织）",
+            "in": "header",
+            "name": "X-Tenant-Id",
+            "schema": {
+              "description": "组织 ID（缺省用会话 active org / 用户唯一组织）",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "siteId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiteDetail"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "发布当前草稿版本",
+        "tags": [
+          "Sites"
+        ]
+      }
+    },
+    "/api/sites/{siteId}/revisions": {
+      "get": {
+        "operationId": "listSiteRevisions",
+        "parameters": [
+          {
+            "description": "组织 ID（缺省用会话 active org / 用户唯一组织）",
+            "in": "header",
+            "name": "X-Tenant-Id",
+            "schema": {
+              "description": "组织 ID（缺省用会话 active org / 用户唯一组织）",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "siteId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "default": 1,
+              "format": "int64",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "pageSize",
+            "schema": {
+              "default": 20,
+              "format": "int64",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListSiteRevisionsOutputBody"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "列出站点历史版本",
+        "tags": [
+          "Sites"
+        ]
+      }
+    },
+    "/api/sites/{siteId}/runtime": {
+      "get": {
+        "operationId": "getSiteRuntime",
+        "parameters": [
+          {
+            "description": "组织 ID（缺省用会话 active org / 用户唯一组织）",
+            "in": "header",
+            "name": "X-Tenant-Id",
+            "schema": {
+              "description": "组织 ID（缺省用会话 active org / 用户唯一组织）",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "siteId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "preview",
+            "schema": {
+              "default": false,
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RuntimeResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorModel"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "取得预览/已发布站点的运行配置（控制台预览用）",
+        "tags": [
+          "Sites"
         ]
       }
     },

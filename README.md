@@ -34,6 +34,6 @@ Never paste an API key into an agent conversation, and never commit one to `keep
 ## Version
 
 - CLI: `0.0.81`
-- Source commit: `bd49a5cc`
+- Source commit: `558200be`
 
 Generated files are deterministic: the same source produces the same content.
