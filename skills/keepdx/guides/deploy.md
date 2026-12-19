@@ -111,6 +111,20 @@ const result = await deploy({
 
 ## Publish flow
 
+### Site page manifest
+
+Import `keepdxSite` before `deployPlugin` to build the site module entry in the same Vite build:
+
+```ts
+import { deployPlugin, keepdxSite } from "@keepdx/vite-plugin-deploy";
+
+keepdxSite({
+  pages: [{ key: "home", title: "Home", path: "/home" }],
+});
+```
+
+It builds `src/site.tsx` (entry exporting `mountPage`), collects its CSS, writes `dist/keepdx.site.json`, and the deploy plugin submits it as `meta.site`.
+
 1. **Scan artifacts** — reads Vite `build.outDir` (default `dist`) and collects path / MIME /
    size recursively. If `dist/keepdx.site.json` exists, it is attached as the version's site page
    manifest so the app's pages can be selected in a site menu.
